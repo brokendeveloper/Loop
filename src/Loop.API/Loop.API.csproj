@@ -11,4 +11,9 @@
         <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\Loop.Aplicacao\Loop.Aplicacao.csproj" />
+      <ProjectReference Include="..\Loop.Infra.IoC\Loop.Infra.IoC.csproj" />
+    </ItemGroup>
+
 </Project>

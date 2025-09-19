@@ -6,4 +6,8 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\Loop.Aplicacao\Loop.Aplicacao.csproj" />
+    </ItemGroup>
+
 </Project>
