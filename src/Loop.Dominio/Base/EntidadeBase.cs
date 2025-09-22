@@ -33,6 +33,6 @@ public abstract class EntidadeBase
     /// </summary>
     protected EntidadeBase()
     {
-        DataCriacao = DateTimeOffset.Now;
+        DataCriacao = DateTimeOffset.UtcNow;
     }
 }
