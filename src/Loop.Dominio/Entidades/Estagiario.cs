@@ -1,6 +1,8 @@
+using Loop.Dominio.Base;
+
 namespace DefaultNamespace;
 
-public class Estagiario
+public class Estagiario : EntidadeBase
 {
     #region Propriedades
 
