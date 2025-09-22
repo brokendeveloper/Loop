@@ -12,6 +12,9 @@ public class RegistroPonto : EntidadeBase
     #endregion
 
     #region Relacionamentos
+    
+    public int EstagiarioId { get; private set; }
+    public virtual Estagiario Estagiario { get; private set; }
 
     private readonly List<SolicitacaoAjuste> _solicitacoesDeAjustes = new();
     public IReadOnlyCollection<SolicitacaoAjuste> SolicitacoesDeAjustes => _solicitacoesDeAjustes.AsReadOnly();
