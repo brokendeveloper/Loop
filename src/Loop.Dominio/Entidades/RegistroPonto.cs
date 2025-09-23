@@ -1,6 +1,6 @@
 using Loop.Dominio.Base;
 
-namespace DefaultNamespace;
+namespace Loop.Dominio.Entidades;
 
 /// <summary>
 /// Representa o registro de ponto de um estagiário.

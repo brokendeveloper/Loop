@@ -1,11 +1,13 @@
-namespace DefaultNamespace;
+using Loop.Dominio.Base;
+
+namespace Loop.Dominio.Entidades;
 
 /// <summary>
 /// Representa um gestor do sistema.
 /// Responsável por gerenciar estagiários e estar vinculado a um administrador.
 /// Armazena informações pessoais e relacionamentos essenciais para o funcionamento do sistema.
 /// </summary>
-public class Gestor
+public class Gestor : EntidadeBase
 {
     #region Propriedades
 

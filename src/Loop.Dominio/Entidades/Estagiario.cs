@@ -1,6 +1,6 @@
 using Loop.Dominio.Base;
 
-namespace DefaultNamespace;
+namespace Loop.Dominio.Entidades;
 
 /// <summary>
 /// Representa um estagiário do sistema.

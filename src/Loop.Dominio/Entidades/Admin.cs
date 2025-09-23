@@ -1,6 +1,6 @@
 using Loop.Dominio.Base;
 
-namespace DefaultNamespace;
+namespace Loop.Dominio.Entidades;
 
 /// <summary>
 /// Representa um administrador do sistema, responsável por gerenciar usuários do tipo Gestor.

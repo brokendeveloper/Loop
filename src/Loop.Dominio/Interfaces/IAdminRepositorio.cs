@@ -1,4 +1,4 @@
-using DefaultNamespace;
+using Loop.Dominio.Entidades;
 
 namespace Loop.Dominio.Interfaces;
 

@@ -1,7 +1,7 @@
 using Loop.Dominio.Base;
 using Loop.Dominio.Enums;
 
-namespace DefaultNamespace;
+namespace Loop.Dominio.Entidades;
 
 /// <summary>
 /// Representa uma solicitação de ajuste de ponto feita por um estagiário.
