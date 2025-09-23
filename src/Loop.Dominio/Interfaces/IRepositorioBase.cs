@@ -3,8 +3,6 @@ using Loop.Dominio.Base;
 namespace Loop.Dominio.Interfaces;
 
 public interface IRepositorioBase<T> where T : EntidadeBase
-{
-    public interface IRepositorioBase<T> where T : EntidadeBase
     {
         Task<T> AdicionarAsync(T entidade);
         Task<T> AtualizarAsync(T entidade);
@@ -12,4 +10,3 @@ public interface IRepositorioBase<T> where T : EntidadeBase
         Task<IEnumerable<T>> ListarTodosAsync();
         Task DeletarAsync(int id);
     }
-}
