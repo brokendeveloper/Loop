@@ -6,9 +6,10 @@
 //  separação de responsabilidades, facilitando testes, manutenção e evolução do código.
 // -----------------------------------------------------------------------------
 
+using Loop.Aplicacao.Interfaces.Mediator;
 using Loop.Dominio.Entidades;
 using Loop.Dominio.Interfaces;
-using MediatR;
+
 
 namespace Loop.Aplicacao.Comandos.AdminComandos.CadastrarGestor;
 

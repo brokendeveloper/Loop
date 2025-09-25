@@ -1,6 +1,8 @@
+using Loop.Aplicacao.Interfaces.Mediator;
+
 namespace Loop.Aplicacao.Comandos.AdminComandos.CadastrarGestor;
 
-using MediatR;
+
 
 /// <summary>
 /// Representa o comando para um Admin cadastrar um novo Gestor.
