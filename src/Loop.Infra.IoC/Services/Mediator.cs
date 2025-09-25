@@ -1,5 +1,6 @@
 using Loop.Aplicacao.Behaviors;
 using Loop.Aplicacao.Interfaces.Mediator;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Loop.Infra.IoC.Services;
 

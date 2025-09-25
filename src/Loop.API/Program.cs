@@ -1,9 +1,31 @@
+using System.Reflection;
+using FluentValidation;
+using Loop.Aplicacao.Behaviors;
+using Loop.Aplicacao.Interfaces.Mediator;
+using Loop.Infra.IoC.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// 1. Registrar a implementação do Mediator
+builder.Services.AddScoped<IMediator, Mediator>();
+
+// 2. Registrar todos os Command Handlers e Notification Handlers
+builder.Services.Scan(scan => scan
+    .FromAssemblies(Assembly.Load("Loop.Aplicacao"))
+    .AddClasses(classes => classes.AssignableTo(typeof(IRequestHandler<,>)))
+    .AsImplementedInterfaces()
+    .WithTransientLifetime());
+// (Adicione outro .Scan para INotificationHandler se for usar)
+
+// 3. Registrar todos os Validadores do FluentValidation
+builder.Services.AddValidatorsFromAssembly(Assembly.Load("Loop.Aplicacao"));
+
+// 4. Registrar o Pipeline Behavior
+builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
 
 var app = builder.Build();
 

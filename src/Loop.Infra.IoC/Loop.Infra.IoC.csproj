@@ -9,6 +9,7 @@
     <ItemGroup>
       <ProjectReference Include="..\Loop.Infra.Data\Loop.Infra.Data.csproj" />
       <ProjectReference Include="..\Loop.Infra.ServicosExternos\Loop.Infra.ServicosExternos.csproj" />
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
     </ItemGroup>
 
 </Project>
