@@ -6,6 +6,7 @@ using Loop.Dominio.Interfaces;
 using Loop.Infra.Data.Persistencia.Contexto;
 using Loop.Infra.Data.Persistencia.Repositorios;
 using Loop.Infra.IoC.Services;
+using Loop.Infra.ServicosExternos.Servicos;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,7 +17,7 @@ builder.Services.AddSwaggerGen();
 
 // 1. Registrar a implementação do Mediator
 builder.Services.AddScoped<IMediator, Mediator>();
-
+builder.Services.AddScoped<IAutenticacaoExternaServico, SectiAutenticacaoServico>();
 // 2. Registrar todos os Command Handlers e Notification Handlers
 builder.Services.Scan(scan => scan
     .FromAssemblies(Assembly.Load("Loop.Aplicacao"))
