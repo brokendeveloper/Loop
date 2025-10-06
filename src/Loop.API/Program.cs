@@ -2,7 +2,9 @@ using System.Reflection;
 using FluentValidation;
 using Loop.Aplicacao.Behaviors;
 using Loop.Aplicacao.Interfaces.Mediator;
+using Loop.Dominio.Interfaces;
 using Loop.Infra.Data.Persistencia.Contexto;
+using Loop.Infra.Data.Persistencia.Repositorios;
 using Loop.Infra.IoC.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -29,6 +31,8 @@ builder.Services.AddValidatorsFromAssembly(Assembly.Load("Loop.Aplicacao"));
 // 4. Registrar o Pipeline Behavior
 builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
 
+builder.Services.AddScoped<IAdminRepositorio, AdminRepositorio>();
+builder.Services.AddScoped<IGestorRepositorio, GestorRepositorio>();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<LoopContext>(options =>
