@@ -2,7 +2,9 @@ using System.Reflection;
 using FluentValidation;
 using Loop.Aplicacao.Behaviors;
 using Loop.Aplicacao.Interfaces.Mediator;
+using Loop.Infra.Data.Persistencia.Contexto;
 using Loop.Infra.IoC.Services;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +28,11 @@ builder.Services.AddValidatorsFromAssembly(Assembly.Load("Loop.Aplicacao"));
 
 // 4. Registrar o Pipeline Behavior
 builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+builder.Services.AddDbContext<LoopContext>(options =>
+    options.UseNpgsql(connectionString));
 
 var app = builder.Build();
 
