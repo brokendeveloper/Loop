@@ -24,21 +24,21 @@ namespace Loop.Infra.Data.Persistencia.Contexto
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
             // 2. Itera sobre todas as entidades mapeadas para aplicar convenções globais
-            foreach (var entity in modelBuilder.Model.GetEntityTypes())
+            foreach (var entity in modelBuilder.Model.GetEntityTypes().ToList())
             {
                 // CONVENÇÃO DE NOMES DE TABELA: Adicionar prefixo "tb_"
                 var tableName = entity.GetTableName();
-                if (!string.IsNullOrEmpty(tableName) && !tableName.StartsWith("tb_"))
-                {
-                    entity.SetTableName("tb_" + tableName);
-                }
+                // Verifica se a tabela é uma tabela de junção (relacional).
+                var isJoinTable = entity.FindPrimaryKey()?.Properties.All(p => p.IsForeignKey()) ?? false;
+                if (tableName != null && !tableName.StartsWith("tb_") && !tableName.StartsWith("rtb_"))
+                    entity.SetTableName(isJoinTable ? "rtb_" + tableName : "tb_" + tableName);
 
                 // CONVENÇÃO DE NOMES DE COLUNA: Adicionar prefixo por tipo de dado
                 foreach (var property in entity.GetProperties())
                 {
                     var clrType = property.ClrType;
                     var propertyName = property.Name;
-                    var columnName = property.GetColumnName(StoreObjectIdentifier.Table(tableName!));
+                    var columnName = property.GetColumnName(StoreObjectIdentifier.Table(entity.GetTableName(), null));
 
                     // Define o prefixo baseado no tipo C#
                     var prefix = clrType == typeof(string) ? "s" :
