@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Loop.API.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/v1/admin")]
 public class AdminController : ControllerBase
 {
     private readonly IMediator _mediator;
@@ -15,6 +15,7 @@ public class AdminController : ControllerBase
         _mediator = mediator;
     }
     
+    [HttpPost("cadastrar-gestor")]
     public async Task<IActionResult> CadastrarGestor([FromBody] CadastrarGestorCommand command)
     {
         var gestorId = await _mediator.Send(command);
