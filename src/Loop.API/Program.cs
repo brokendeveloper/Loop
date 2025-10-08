@@ -1,4 +1,6 @@
 // using statements...
+using Loop.Infra.Data.Persistencia.Contexto;
+using Loop.Infra.Data.Persistencia.Seeders;
 using Loop.Infra.IoC;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,7 +22,13 @@ var app = builder.Build();
 // Tarefas de Inicialização (Migrations e Seeder)
 using (var scope = app.Services.CreateScope())
 {
-    // ... código para rodar migrations e o seeder ...
+    var services = scope.ServiceProvider;
+    var context = services.GetRequiredService<LoopContext>();
+    var configuration = services.GetRequiredService<IConfiguration>();
+    
+    // Roda o nosso seeder para criar o Admin, se necessário
+    var seeder = new DataSeeder(context, configuration);
+    await seeder.SeedInitialAdminAsync();
 }
 
 // Configuração do Pipeline HTTP
@@ -30,7 +38,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 app.UseHttpsRedirection();
-app.UseAuthorization(); // Adicionaremos isso mais tarde
+//app.UseAuthorization(); // Adicionaremos isso mais tarde
 app.MapControllers(); // Mapeia para os nossos Controllers (ex: AdminController)
 
 app.Run();

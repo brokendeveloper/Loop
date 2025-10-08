@@ -16,7 +16,7 @@ public class DataSeeder
         _configuration = configuration;
     }
 
-    public async Task SeedInitialAdminAs()
+    public async Task SeedInitialAdminAsync()
     {
         await _context.Database.MigrateAsync();
 
