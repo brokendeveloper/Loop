@@ -1,4 +1,5 @@
 using System.Reflection;
+using FluentValidation;
 using Loop.Aplicacao.Behaviors;
 using Loop.Aplicacao.Interfaces.Mediator;
 using Loop.Dominio.Interfaces;
@@ -9,34 +10,48 @@ using Loop.Infra.ServicosExternos.Servicos;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Scrutor; 
 
-namespace Loop.Infra.IoC;
-
-public static class ServicesContainer
+namespace Loop.Infra.IoC
 {
-    public static IServiceCollection AddServiceCollection(this IServiceCollection services,
-        IConfiguration configuration)
+    public static class ServicesContainer
     {
-// Database Context
-        var connectionString = configuration.GetConnectionString("DefaultConnection");
+        public static IServiceCollection AddServiceCollection(this IServiceCollection services,
+            IConfiguration configuration)
+        {
+            // --- Camada de Infraestrutura ---
 
-        services.AddDbContextPool<LoopContext>(options =>
-            options.UseNpgsql(
-                connectionString,
-                npgsqlOptions => npgsqlOptions.EnableRetryOnFailure()));
-        
-        // 1. Registrar a implementação do Mediator
-        services.AddScoped<IMediator, Mediator>();
-        services.AddScoped<IAutenticacaoExternaServico, SectiAutenticacaoServico>();
-// 2. Registrar todos os Command Handlers e Notification Handlers
-        
+            // Banco de Dados (DbContext)
+            services.AddDbContextPool<LoopContext>(options =>
+                options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
 
-// 4. Registrar o Pipeline Behavior
-        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+            // Repositórios
+            services.AddScoped<IAdminRepositorio, AdminRepositorio>();
+            services.AddScoped<IGestorRepositorio, GestorRepositorio>();
+            // Adicione os outros repositórios aqui (Estagiario, etc.)
 
-        services.AddScoped<IAdminRepositorio, AdminRepositorio>();
-        services.AddScoped<IGestorRepositorio, GestorRepositorio>();
+            // Serviços Externos
+            services.AddScoped<IAutenticacaoExternaServico, SectiAutenticacaoServico>();
 
-        return services;
+            // --- Camada de Aplicação ---
+
+            // Implementação do Mediator
+            services.AddScoped<IMediator, Mediator>();
+
+            // Pipeline Behavior para validação
+            services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+
+            // Registro automático de todos os Command Handlers (via Scrutor)
+            services.Scan(scan => scan
+                .FromAssemblies(Assembly.Load("Loop.Aplicacao"))
+                .AddClasses(classes => classes.AssignableTo(typeof(IRequestHandler<,>)))
+                .AsImplementedInterfaces()
+                .WithTransientLifetime());
+
+            // Registro automático de todos os Validadores (via FluentValidation)
+            services.AddValidatorsFromAssembly(Assembly.Load("Loop.Aplicacao"), ServiceLifetime.Transient);
+            
+            return services;
+        }
     }
 }

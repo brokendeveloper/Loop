@@ -1,67 +1,37 @@
-using System.Reflection;
-using FluentValidation;
-using Loop.Aplicacao.Behaviors;
-using Loop.Aplicacao.Interfaces.Mediator;
-using Loop.Dominio.Interfaces;
-using Loop.Infra.Data.Persistencia.Contexto;
-using Loop.Infra.Data.Persistencia.Repositorios;
+// using statements...
 using Loop.Infra.IoC;
-using Loop.Infra.IoC.Services;
-using Loop.Infra.ServicosExternos.Servicos;
-using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-
+// --- SEÇÃO DE REGISTRO DE SERVIÇOS ---
+builder.Services.AddControllers(); // Registro da camada de Apresentação
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// Chamada única para registrar todas as outras camadas (Aplicação, Infra, etc.)
 builder.Services.AddServiceCollection(builder.Configuration);
 
-builder.Services.Scan(scan => scan
-    .FromAssemblies(Assembly.Load("Loop.Aplicacao"))
-    .AddClasses(classes => classes.AssignableTo(typeof(IRequestHandler<,>)))
-    .AsImplementedInterfaces()
-    .WithTransientLifetime());
-
-
-// 3. Registrar todos os Validadores do FluentValidation
-builder.Services.AddValidatorsFromAssembly(Assembly.Load("Loop.Aplicacao"));
+// --- FIM DA SEÇÃO DE REGISTRO ---
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// --- SEÇÃO DE EXECUÇÃO E PIPELINE ---
+
+// Tarefas de Inicialização (Migrations e Seeder)
+using (var scope = app.Services.CreateScope())
+{
+    // ... código para rodar migrations e o seeder ...
+}
+
+// Configuração do Pipeline HTTP
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
 app.UseHttpsRedirection();
-
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-    {
-        var forecast = Enumerable.Range(1, 5).Select(index =>
-                new WeatherForecast
-                (
-                    DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                    Random.Shared.Next(-20, 55),
-                    summaries[Random.Shared.Next(summaries.Length)]
-                ))
-            .ToArray();
-        return forecast;
-    })
-    .WithName("GetWeatherForecast")
-    .WithOpenApi();
+app.UseAuthorization(); // Adicionaremos isso mais tarde
+app.MapControllers(); // Mapeia para os nossos Controllers (ex: AdminController)
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
+// --- FIM DA SEÇÃO DE EXECUÇÃO ---
