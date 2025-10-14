@@ -7,8 +7,11 @@ public class CadastrarGestorCommandValidator : AbstractValidator<CadastrarGestor
 {
     public CadastrarGestorCommandValidator()
     {
-        RuleFor(x => x.Nome).NotEmpty().WithMessage("O nome é obrigatório.");
-        RuleFor(x => x.Email).NotEmpty().EmailAddress()
-            .WithMessage("O email fornecido não é válido.");
+        RuleFor(x => x.Nome).NotEmpty().WithMessage("O campo Nome é obrigatório.");
+        RuleFor(x => x.Email)
+            .NotEmpty().WithMessage("O campo e-mail é obrigatório.")
+            .EmailAddress().WithMessage("O email fornecido não é válido.");
+            
+        RuleFor(x => x.Setor).NotEmpty().WithMessage("O campo Setor é obrigatório.");
     }
 }
