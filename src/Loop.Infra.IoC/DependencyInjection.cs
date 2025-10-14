@@ -28,6 +28,7 @@ namespace Loop.Infra.IoC
             // Repositórios
             services.AddScoped<IAdminRepositorio, AdminRepositorio>();
             services.AddScoped<IGestorRepositorio, GestorRepositorio>();
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
             // Adicione os outros repositórios aqui (Estagiario, etc.)
 
             // Serviços Externos
