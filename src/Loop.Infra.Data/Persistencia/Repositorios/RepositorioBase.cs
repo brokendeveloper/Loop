@@ -17,15 +17,15 @@ public class RepositorioBase<T> : IRepositorioBase<T> where T : EntidadeBase
     public async Task<T> AdicionarAsync(T entidade)
     {
         await _context.Set<T>().AddAsync(entidade);
-        await _context.SaveChangesAsync();
+        
         return entidade;
     }
 
-    public async Task<T> AtualizarAsync(T entidade)
+    public Task<T> AtualizarAsync(T entidade)
     {
         _context.Set<T>().Update(entidade);
-        await _context.SaveChangesAsync();
-        return entidade;
+
+        return Task.FromResult(entidade);
     }
     
     public async Task<T> BuscarPorIdAsync(int id)
@@ -44,7 +44,7 @@ public class RepositorioBase<T> : IRepositorioBase<T> where T : EntidadeBase
         if (entidade != null)
         {
             _context.Set<T>().Remove(entidade);
-            await _context.SaveChangesAsync();
+            
         }
     }
 }
