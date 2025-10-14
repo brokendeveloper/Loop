@@ -165,6 +165,16 @@ namespace Loop.Infra.Data.Migrations
                         .HasColumnType("character varying(150)")
                         .HasColumnName("sNome");
 
+                    b.Property<string>("Setor")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("sSetor");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("iStatus");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AdminId");
