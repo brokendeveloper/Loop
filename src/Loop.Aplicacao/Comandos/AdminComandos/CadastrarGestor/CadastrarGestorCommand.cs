@@ -22,6 +22,8 @@ public class CadastrarGestorCommand : IRequest<int>
     /// </summary>
     public string Email { get; set; }
     
+    public string Setor { get; set; }
+    
     /// <summary>
     /// ID do Admin que está realizando a operação.
     /// Em um cenário real, esta informação virá do token do usuário logado.
