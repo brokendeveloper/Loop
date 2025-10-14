@@ -1,4 +1,5 @@
-// using statements...
+
+using System.Reflection;
 using Loop.Infra.Data.Persistencia.Contexto;
 using Loop.Infra.Data.Persistencia.Seeders;
 using Loop.Infra.IoC;
@@ -8,7 +9,12 @@ var builder = WebApplication.CreateBuilder(args);
 // --- SEÇÃO DE REGISTRO DE SERVIÇOS ---
 builder.Services.AddControllers(); // Registro da camada de Apresentação
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    var xmlFilename = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFilename);
+    options.IncludeXmlComments(xmlPath);
+} );
 
 // Chamada única para registrar todas as outras camadas (Aplicação, Infra, etc.)
 builder.Services.AddServiceCollection(builder.Configuration);
