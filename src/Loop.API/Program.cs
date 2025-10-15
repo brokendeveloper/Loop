@@ -3,6 +3,7 @@ using System.Reflection;
 using Loop.Infra.Data.Persistencia.Contexto;
 using Loop.Infra.Data.Persistencia.Seeders;
 using Loop.Infra.IoC;
+using Loop.API.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 

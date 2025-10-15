@@ -15,4 +15,11 @@ public class AdminRepositorio : RepositorioBase<Admin>, IAdminRepositorio
            .FirstOrDefaultAsync(a => a.Email == email);
     }
     
+    public async Task<Admin?> BuscarPorIdComGestoresAsync(int id)
+    {
+        return await _context.Admins
+            .Include(a => a.Gestores) // <-- A mágica acontece aqui!
+            .FirstOrDefaultAsync(a => a.Id == id);
+    }
+    
 }

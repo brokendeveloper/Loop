@@ -59,26 +59,24 @@ namespace Loop.Aplicacao.Comandos.AdminComandos.CadastrarGestor
         /// </exception>
         public async Task<int> Handle(CadastrarGestorCommand request, CancellationToken cancellationToken)
         {
-            // Busca o administrador responsável pelo novo gestor.
-            var admin = await _adminRepositorio.BuscarPorIdAsync(request.AdminId);
+            // 1. Usa o novo método para buscar o admin E SEUS GESTORES
+            var admin = await _adminRepositorio.BuscarPorIdComGestoresAsync(request.AdminId);
             if (admin == null)
                 throw new RecursoNaoEncontradoException("Administrador não encontrado.");
 
-            // Verifica se o usuário existe no serviço de autenticação externa.
             var usuarioExterno = await _autenticacaoExternaServico.BuscarUsuarioExternoPorEmailAsync(request.Email);
             if (usuarioExterno == null)
                 throw new RecursoNaoEncontradoException("Usuário não encontrado no serviço de autenticação.");
 
-            // Adiciona o novo gestor à entidade Admin em memória.
+            // 2. DELEGA a lógica de negócio para a entidade. Agora a verificação de duplicidade vai funcionar!
             var novoGestor = admin.AdicionarGestor(request.Nome, request.Email, usuarioExterno.Id, request.Setor);
 
-            // Atualiza o administrador no repositório para refletir a adição do novo gestor.
-            await _adminRepositorio.AtualizarAsync(admin);
+            // 3. REMOVA a chamada ao AtualizarAsync, ela não é mais necessária.
+            // await _adminRepositorio.AtualizarAsync(admin);
 
-            // Persiste todas as alterações em uma única transação para garantir a integridade dos dados.
+            // 4. CONFIRMA todas as alterações no banco de dados
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-            // Retorna o identificador do novo gestor cadastrado.
             return novoGestor.Id;
         }
     }

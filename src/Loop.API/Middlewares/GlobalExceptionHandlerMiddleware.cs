@@ -1,4 +1,9 @@
-namespace DefaultNamespace;
+using System.Net;
+using System.Reflection; // Para encontrar o HttpStatusCode
+using FluentValidation; // Para encontrar a ValidationException
+using Loop.Dominio.Exceptions; 
+
+namespace Loop.API.Middlewares;
 
 public class GlobalExceptionHandlerMiddleware
 {
@@ -27,6 +32,10 @@ public class GlobalExceptionHandlerMiddleware
 
         private async Task HandleExceptionAsync(HttpContext context, Exception exception)
         {
+            if (exception is TargetInvocationException && exception.InnerException != null)
+            {
+                exception = exception.InnerException;
+            }
             context.Response.ContentType = "application/json";
             var response = context.Response;
 
