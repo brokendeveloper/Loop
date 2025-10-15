@@ -24,7 +24,7 @@ builder.Services.AddServiceCollection(builder.Configuration);
 var app = builder.Build();
 
 // --- SEÇÃO DE EXECUÇÃO E PIPELINE ---
-
+app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
 // Tarefas de Inicialização (Migrations e Seeder)
 using (var scope = app.Services.CreateScope())
 {
