@@ -14,7 +14,7 @@ namespace Loop.API.Controllers
     /// Justificativa:
     /// - Separar a camada de transporte (API) da aplicação permite que a lógica de domínio permaneça testável e isolada.
     /// - Este controlador expõe endpoints HTTP que traduzem requests em comandos para o mediador.
-    /// - Documentação aqui é escrita de forma explícita para que até desenvolvedores iniciantes entendam o propósito de cada ação.
+    /// - Documentação aqui faz-se escrita de forma explícita para que até desenvolvedores iniciantes entendam o propósito de cada ação.
     /// </remarks>
     [ApiController]
     [Route("api/v1/gestores")]
