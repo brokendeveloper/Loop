@@ -118,7 +118,7 @@ public class Gestor : EntidadeBase
         
         Nome = novoNome;
         Setor = novoSetor;
-        DataAtualizacao = DateTimeOffset.Now;
+        DataAtualizacao = DateTimeOffset.UtcNow;
     }
     
     #endregion
