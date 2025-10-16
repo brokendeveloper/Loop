@@ -106,6 +106,11 @@ public class Gestor : EntidadeBase
 
     public void AtualizarInformacoes(string novoNome, string novoSetor)
     {
+        if (Nome.Equals(novoNome) && Setor.Equals(novoSetor))
+        {
+            return; // Sai do método sem fazer alterações
+        }
+        
         if (string.IsNullOrWhiteSpace(novoNome))
         {
             throw new ValidacaoDominioException("O campo Nome é obrigatório");
