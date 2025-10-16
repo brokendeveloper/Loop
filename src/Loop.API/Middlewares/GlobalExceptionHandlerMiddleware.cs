@@ -129,6 +129,12 @@ public class GlobalExceptionHandlerMiddleware
                     .Select(e => new { Property = e.PropertyName, Error = e.ErrorMessage });
                 await response.WriteAsJsonAsync(new { errors = validationErrors });
                 break;
+            
+            case ValidacaoDominioException domainValidationException:
+                // 400: Erro de validação no dominio; retornamos as propriedades e mensagens para correção do cliente.
+                response.StatusCode = (int)HttpStatusCode.BadRequest; 
+                await response.WriteAsJsonAsync(new { error = domainValidationException.Message });
+                break;
 
             case ConflitoDeRecursoException conflitoException:
                 // 409: Conflito de recurso (por exemplo, tentativa de criar recurso duplicado).
