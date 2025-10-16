@@ -1,5 +1,6 @@
 using Loop.Dominio.Base;
 using Loop.Dominio.Enums;
+using Loop.Dominio.Exceptions;
 
 namespace Loop.Dominio.Entidades;
 
@@ -99,5 +100,26 @@ public class Gestor : EntidadeBase
         Status = StatusUsuario.Ativo; // Todo gestor é criado inicialmente como ativo.
     }
 
+    #endregion
+    
+    #region Métodos de Negócio
+
+    public void AtualizarInformacoes(string novoNome, string novoSetor)
+    {
+        if (string.IsNullOrWhiteSpace(novoNome))
+        {
+            throw new ValidacaoDominioException("O campo Nome é obrigatório");
+        }
+        
+        if (string.IsNullOrWhiteSpace(novoSetor))
+        {
+            throw new ValidacaoDominioException("O campo Setor é obrigatório");
+        }
+        
+        Nome = novoNome;
+        Setor = novoSetor;
+        DataAtualizacao = DateTimeOffset.Now;
+    }
+    
     #endregion
 }
